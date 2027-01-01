@@ -151,9 +151,10 @@ final class SourceTest extends TestCase
 
             self::assertSame(0, $result['exit'], $result['output']);
             self::assertFileExists($outputPath);
-            self::assertStringContainsString(
-                "public const DIGEST = '" . Coefficients::DIGEST . "';",
+            self::assertSame(
+                (string) file_get_contents($this->root . '/src/Wmm2025/Coefficients.php'),
                 (string) file_get_contents($outputPath),
+                'Fresh compiler output must be byte-identical to the committed table.',
             );
             self::assertSame(['Coefficients.php'], $this->directoryEntries($directory));
         } finally {

@@ -20,6 +20,8 @@ for the frozen interpretation, coverage and provenance.
 
 declare(strict_types=1);
 
+require __DIR__ . '/vendor/autoload.php';
+
 use AlFalaq\AlFalaq\Geomagnetism\ValueObjects\GeomagneticEpoch;
 use AlFalaq\AlFalaq\Geomagnetism\ValueObjects\GeomagneticHeight;
 use AlFalaq\AlFalaq\Geomagnetism\ValueObjects\GeomagneticRequest;
