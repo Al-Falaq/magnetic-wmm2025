@@ -1,0 +1,61 @@
+{
+    "name": "al-falaq/magnetic-wmm2025",
+    "description": "Reference WMM2025 geomagnetic model provider for al-falaq: pinned coefficients compiled to PHP constants, evaluated through the shared geomagnetic kernel.",
+    "keywords": ["islam", "geomagnetism", "wmm2025", "world-magnetic-model", "wgs84", "al-falaq"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Al-Falaq maintainers",
+            "homepage": "https://github.com/Al-Falaq"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "al-falaq/al-falaq": "^1.0.0",
+        "al-falaq/geomagnetic-kernel": "^1.0.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AlFalaq\\Magnetic\\Wmm2025\\": "src/Wmm2025/"
+        },
+        "exclude-from-classmap": [
+            "tests/",
+            "tools/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AlFalaq\\Magnetic\\Wmm2025\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "lint": "find src tests tools -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --memory-limit=1G --no-progress",
+        "test": "phpunit --no-coverage",
+        "test-unit": "phpunit --no-coverage",
+        "verify-coefficients": "php tools/verify_coefficients.php --manifest data/source-manifest.json",
+        "conformance": "php ../geomagnetic-kernel/tools/conformance.php --provider=tests/conformance_provider.php --autoload=vendor/autoload.php",
+        "ci": [
+            "@lint",
+            "@cs",
+            "@stan",
+            "@test",
+            "@verify-coefficients"
+        ]
+    }
+}
