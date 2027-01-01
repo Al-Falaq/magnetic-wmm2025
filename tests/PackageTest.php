@@ -53,35 +53,43 @@ final class PackageTest extends TestCase
     public function testLockedRuntimePackagesAreExactlyCoreAndKernel(): void
     {
         $root = dirname(__DIR__);
-        $lockPath = null;
+        $lockPaths = [];
         foreach ([$root . '/composer.local.lock', $root . '/composer.lock'] as $candidate) {
             if (is_file($candidate)) {
-                $lockPath = $candidate;
-                break;
+                $lockPaths[] = $candidate;
             }
         }
 
-        self::assertNotNull(
-            $lockPath,
+        self::assertNotSame(
+            [],
+            $lockPaths,
             'No Composer lock file found; run the documented bootstrap before testing.',
         );
 
-        $lock = json_decode((string) file_get_contents($lockPath), true, 512, JSON_THROW_ON_ERROR);
-        self::assertIsArray($lock);
+        // Every present lock must satisfy the guard, so a stale local lock
+        // cannot mask a drifted default installation (or vice versa).
+        foreach ($lockPaths as $lockPath) {
+            $lock = json_decode((string) file_get_contents($lockPath), true, 512, JSON_THROW_ON_ERROR);
+            self::assertIsArray($lock);
 
-        $packages = $lock['packages'] ?? null;
-        self::assertIsArray($packages);
+            $packages = $lock['packages'] ?? null;
+            self::assertIsArray($packages);
 
-        $names = [];
-        foreach ($packages as $package) {
-            self::assertIsArray($package);
-            $name = $package['name'] ?? null;
-            self::assertIsString($name);
-            $names[] = $name;
+            $names = [];
+            foreach ($packages as $package) {
+                self::assertIsArray($package);
+                $name = $package['name'] ?? null;
+                self::assertIsString($name);
+                $names[] = $name;
+            }
+            sort($names);
+
+            self::assertSame(
+                ['al-falaq/al-falaq', 'al-falaq/geomagnetic-kernel'],
+                $names,
+                'Runtime packages in ' . basename($lockPath) . ' must be exactly core and kernel.',
+            );
         }
-        sort($names);
-
-        self::assertSame(['al-falaq/al-falaq', 'al-falaq/geomagnetic-kernel'], $names);
     }
 
     /**

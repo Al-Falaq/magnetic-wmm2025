@@ -18,9 +18,9 @@ use SplFileInfo;
 final class NoIoTest extends TestCase
 {
     /**
-     * The one generated file allowed to hold a numeric coefficient table.
+     * Path suffix of the one generated file allowed to hold a coefficient table.
      */
-    private const COMPILED_TABLE = 'Coefficients.php';
+    private const COMPILED_TABLE_SUFFIX = '/src/Wmm2025/Coefficients.php';
 
     /**
      * @var list<array{name: string, pattern: string}>
@@ -97,7 +97,7 @@ final class NoIoTest extends TestCase
     public function testRuntimeSourceContainsNoCoefficientFileAccess(): void
     {
         foreach ($this->sourceFiles() as $file) {
-            if (basename($file) === self::COMPILED_TABLE) {
+            if ($this->isCompiledTable($file)) {
                 continue;
             }
             $contents = (string) file_get_contents($file);
@@ -122,18 +122,59 @@ final class NoIoTest extends TestCase
 
     public function testNoCoefficientArraysOutsideTheCompiledTable(): void
     {
-        foreach ($this->sourceFiles() as $file) {
-            if (basename($file) === self::COMPILED_TABLE) {
+        self::assertSame([], $this->coefficientArrayOffenders(dirname(__DIR__) . '/src'));
+    }
+
+    public function testOnlyTheGeneratedTablePathIsExemptFromTheCoefficientArrayScan(): void
+    {
+        // Paired case: a table at the generated path is exempt, while the
+        // same basename anywhere else under src/ is still rejected.
+        $directory = dirname(__DIR__) . '/.phpunit.cache/noio_paired_' . bin2hex(random_bytes(4));
+        self::assertTrue(mkdir($directory . '/src/Wmm2025', 0777, true));
+        self::assertTrue(mkdir($directory . '/src/Extra', 0777, true));
+
+        $table = "<?php\n\n\$terms = [\n    [1, 0, -29351.8, 0.0],\n];\n";
+        file_put_contents($directory . '/src/Wmm2025/Coefficients.php', $table);
+        file_put_contents($directory . '/src/Extra/Coefficients.php', $table);
+
+        try {
+            $offenders = $this->coefficientArrayOffenders($directory . '/src');
+
+            self::assertCount(1, $offenders);
+            self::assertStringContainsString('/src/Extra/Coefficients.php', $offenders[0]);
+        } finally {
+            unlink($directory . '/src/Wmm2025/Coefficients.php');
+            unlink($directory . '/src/Extra/Coefficients.php');
+            rmdir($directory . '/src/Wmm2025');
+            rmdir($directory . '/src/Extra');
+            rmdir($directory . '/src');
+            rmdir($directory);
+        }
+    }
+
+    private function isCompiledTable(string $file): bool
+    {
+        return str_ends_with(str_replace('\\', '/', $file), self::COMPILED_TABLE_SUFFIX);
+    }
+
+    /**
+     * @return list<string> Files (relative to $root's parent) holding a numeric coefficient array.
+     */
+    private function coefficientArrayOffenders(string $root): array
+    {
+        $offenders = [];
+        foreach ($this->sourceFiles($root) as $file) {
+            if ($this->isCompiledTable($file)) {
                 continue;
             }
             $contents = (string) file_get_contents($file);
-
-            self::assertSame(
-                [],
-                $this->scanCoefficientArrays($contents),
-                'Suspicious numeric coefficient array in ' . basename($file),
-            );
+            if ($this->scanCoefficientArrays($contents) !== []) {
+                $offenders[] = $file;
+            }
         }
+        sort($offenders);
+
+        return $offenders;
     }
 
     public function testRuntimeSourceContainsOnlyPhpFiles(): void
