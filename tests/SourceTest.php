@@ -89,6 +89,33 @@ final class SourceTest extends TestCase
         self::assertStringContainsString('differs from the pinned source', $result['output']);
     }
 
+    public function testVerifierRejectsTamperedCompiledEpochConstant(): void
+    {
+        $directory = $this->temporaryDirectory();
+        $compiled = (string) file_get_contents($this->root . '/src/Wmm2025/Coefficients.php');
+        $tampered = str_replace(
+            'public const EPOCH_DECIMAL_YEAR = 2025.0;',
+            'public const EPOCH_DECIMAL_YEAR = 2024.0;',
+            $compiled,
+        );
+        self::assertNotSame($compiled, $tampered);
+
+        $tamperedPath = $directory . '/Coefficients.php';
+        file_put_contents($tamperedPath, $tampered);
+
+        try {
+            $result = $this->runTool('tools/verify_coefficients.php', [
+                '--manifest=data/source-manifest.json',
+                '--coefficients=' . $tamperedPath,
+            ]);
+        } finally {
+            $this->removeDirectory($directory);
+        }
+
+        self::assertSame(1, $result['exit'], $result['output']);
+        self::assertStringContainsString('Compiled epoch mismatch', $result['output']);
+    }
+
     public function testCompiledTableCoversExactlyDeclaredDegreeOrder(): void
     {
         foreach ([Coefficients::BASE_TERMS, Coefficients::SECULAR_VARIATION_TERMS] as $terms) {

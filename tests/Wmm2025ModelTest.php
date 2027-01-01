@@ -132,7 +132,8 @@ final class Wmm2025ModelTest extends TestCase
         self::assertSame('official_data', $payload['coefficient_source']['kind']);
         self::assertSame('geomagnetic.evaluator.wmm2025', $payload['evaluator_source']['id']);
         self::assertSame('algorithm', $payload['evaluator_source']['kind']);
-        self::assertSame(Wmm2025Model::coefficientSource()->digest, Coefficients::DIGEST);
+        self::assertSame('reference-provider-1', $payload['evaluator_source']['version']);
+        self::assertSame('WMM-2025 11/13/2024', $payload['coefficient_source']['version']);
     }
 
     public function testAbsentAssessmentsSerializeAsNullAndNoStatusKeysAppear(): void
@@ -175,14 +176,18 @@ final class Wmm2025ModelTest extends TestCase
 
     public function testCoverageBoundariesAreInclusive(): void
     {
-        foreach ([2025.0, 2030.0] as $epoch) {
-            $evaluation = $this->model->evaluate($this->request($epoch, 0.0, 3.139, 101.6869));
-            self::assertTrue(is_finite($evaluation->northNanotesla));
-        }
+        $boundaryRequests = [
+            $this->request(2025.0, 0.0, 3.139, 101.6869),
+            $this->request(2030.0, 0.0, 3.139, 101.6869),
+            $this->request(2025.0, -1.0, 3.139, 101.6869),
+            $this->request(2025.0, 850.0, 3.139, 101.6869),
+        ];
 
-        foreach ([-1.0, 850.0] as $heightKm) {
-            $evaluation = $this->model->evaluate($this->request(2025.0, $heightKm, 3.139, 101.6869));
-            self::assertTrue(is_finite($evaluation->northNanotesla));
+        foreach ($boundaryRequests as $boundaryRequest) {
+            $evaluation = $this->model->evaluate($boundaryRequest);
+            self::assertTrue(is_finite($evaluation->northNanotesla), 'north component must be finite at a coverage boundary');
+            self::assertTrue(is_finite($evaluation->eastNanotesla), 'east component must be finite at a coverage boundary');
+            self::assertTrue(is_finite($evaluation->downNanotesla), 'down component must be finite at a coverage boundary');
         }
     }
 

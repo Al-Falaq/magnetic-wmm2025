@@ -32,6 +32,7 @@ final class NoIoTest extends TestCase
         ['name' => 'fopen', 'pattern' => '/\bfopen\s*\(/i'],
         ['name' => 'fread', 'pattern' => '/\bfread\s*\(/i'],
         ['name' => 'fwrite', 'pattern' => '/\bfwrite\s*\(/i'],
+        ['name' => 'fputs', 'pattern' => '/\bfputs\s*\(/i'],
         ['name' => 'readfile', 'pattern' => '/\breadfile\s*\(/i'],
         ['name' => 'exec', 'pattern' => '/\bexec\s*\(/i'],
         ['name' => 'shell_exec', 'pattern' => '/\bshell_exec\s*\(/i'],
@@ -67,6 +68,7 @@ final class NoIoTest extends TestCase
         ['name' => 'eval(', 'pattern' => '/\beval\s*\(/i'],
         ['name' => 'file_exists(', 'pattern' => '/\bfile_exists\s*\(/i'],
         ['name' => 'is_file(', 'pattern' => '/\bis_file\s*\(/i'],
+        ['name' => 'is_dir(', 'pattern' => '/\bis_dir\s*\(/i'],
         ['name' => 'glob(', 'pattern' => '/\bglob\s*\(/i'],
         ['name' => '$GLOBALS superglobal', 'pattern' => '/\$GLOBALS\b/'],
         ['name' => 'backtick execution', 'pattern' => '/`/'],
@@ -162,8 +164,15 @@ final class NoIoTest extends TestCase
         yield 'file_put_contents' => ['file_put_contents("x", "y");', 'file_put_contents'];
         yield 'fopen' => ['fopen("x", "r");', 'fopen'];
         yield 'fread' => ['fread($handle, 1);', 'fread'];
+        yield 'fwrite' => ['fwrite($handle, "x");', 'fwrite'];
+        yield 'fputs' => ['fputs($handle, "x");', 'fputs'];
+        yield 'readfile' => ['readfile("x");', 'readfile'];
         yield 'exec' => ['exec("x");', 'exec'];
         yield 'shell_exec' => ['shell_exec("x");', 'shell_exec'];
+        yield 'system' => ['system("x");', 'system'];
+        yield 'passthru' => ['passthru("x");', 'passthru'];
+        yield 'proc_open' => ['proc_open("x", [], $pipes);', 'proc_open'];
+        yield 'popen' => ['popen("x", "r");', 'popen'];
         yield 'fsockopen' => ['fsockopen("example.invalid", 80);', 'fsockopen('];
         yield 'stream_socket_client' => ['stream_socket_client("tcp://example.invalid:80");', 'stream_socket_client('];
         yield 'socket_create' => ['socket_create(AF_INET, SOCK_STREAM, SOL_TCP);', 'socket_create('];
@@ -172,23 +181,50 @@ final class NoIoTest extends TestCase
         yield 'date_create(' => ['date_create();', 'date_create('];
         yield 'date_create_immutable(' => ['date_create_immutable();', 'date_create_immutable('];
         yield 'getdate(' => ['getdate();', 'getdate('];
+        yield 'gettimeofday(' => ['gettimeofday();', 'gettimeofday('];
+        yield 'localtime(' => ['localtime();', 'localtime('];
         yield 'time(' => ['time();', 'time('];
         yield 'microtime(' => ['microtime(true);', 'microtime('];
         yield 'hrtime(' => ['hrtime(true);', 'hrtime('];
         yield 'mktime(' => ['mktime();', 'mktime('];
         yield 'strtotime(' => ['strtotime("now");', 'strtotime('];
+        yield 'date_default_timezone_set(' => ['date_default_timezone_set("UTC");', 'date_default_timezone_set('];
         yield 'sleep(' => ['sleep(1);', 'sleep('];
+        yield 'usleep(' => ['usleep(1);', 'usleep('];
+        yield 'time_nanosleep(' => ['time_nanosleep(0, 1);', 'time_nanosleep('];
+        yield 'time_sleep_until(' => ['time_sleep_until(1.0);', 'time_sleep_until('];
         yield 'new DateTime' => ['new DateTime("now");', 'new DateTime'];
         yield 'new DateTimeImmutable' => ['new DateTimeImmutable("now");', 'new DateTime'];
         yield 'DateTimeImmutable::now' => ['DateTimeImmutable::now();', 'DateTimeImmutable::now'];
         yield 'getenv(' => ['getenv("HOME");', 'getenv('];
+        yield 'environment superglobal' => ['$_SERVER["HOME"];', 'environment superglobal'];
         yield 'require' => ['require "x.php";', 'require/include'];
         yield 'include_once' => ['include_once("x.php");', 'require/include'];
         yield 'eval(' => ['eval($code);', 'eval('];
         yield 'file_exists(' => ['file_exists("x");', 'file_exists('];
+        yield 'is_file(' => ['is_file("x");', 'is_file('];
+        yield 'is_dir(' => ['is_dir("x");', 'is_dir('];
+        yield 'glob(' => ['glob("*.php");', 'glob('];
+        yield '$GLOBALS superglobal' => ['$GLOBALS["x"] = 1;', '$GLOBALS superglobal'];
         yield '__DIR__' => ['$path = __DIR__ . "/x";', '__DIR__'];
         yield 'backtick execution' => ['$output = `ls`;', 'backtick execution'];
         yield 'variable function call' => ['$callback();', 'variable function call'];
+    }
+
+    public function testEveryForbiddenPatternIsPositivelySampled(): void
+    {
+        $sampled = [];
+        foreach (self::forbiddenEntryPointSamples() as $sample) {
+            $sampled[$sample[1]] = true;
+        }
+
+        foreach (self::FORBIDDEN_PATTERNS as $rule) {
+            self::assertArrayHasKey(
+                $rule['name'],
+                $sampled,
+                'Forbidden pattern without a positive sample: ' . $rule['name'],
+            );
+        }
     }
 
     #[DataProvider('forbiddenEntryPointSamples')]

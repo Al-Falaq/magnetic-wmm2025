@@ -178,6 +178,22 @@ if ($compiledDigest !== $manifestDigest) {
     $failures[] = "Compiled digest mismatch: manifest {$manifestDigest}, compiled {$compiledDigest}.";
 }
 
+if (\AlFalaq\Magnetic\Wmm2025\Coefficients::EPOCH_DECIMAL_YEAR !== $manifestEpoch) {
+    $failures[] = sprintf(
+        'Compiled epoch mismatch: manifest %.4F, compiled %.4F.',
+        $manifestEpoch,
+        \AlFalaq\Magnetic\Wmm2025\Coefficients::EPOCH_DECIMAL_YEAR,
+    );
+}
+
+if (\AlFalaq\Magnetic\Wmm2025\Coefficients::MAX_DEGREE !== $manifestMaxDegree) {
+    $failures[] = sprintf(
+        'Compiled max degree mismatch: manifest %d, compiled %d.',
+        $manifestMaxDegree,
+        \AlFalaq\Magnetic\Wmm2025\Coefficients::MAX_DEGREE,
+    );
+}
+
 if ($parsed !== null) {
     compareTerms('Base', $parsed['base'], \AlFalaq\Magnetic\Wmm2025\Coefficients::BASE_TERMS, $failures);
     compareTerms('SecularVariation', $parsed['secularVariation'], \AlFalaq\Magnetic\Wmm2025\Coefficients::SECULAR_VARIATION_TERMS, $failures);

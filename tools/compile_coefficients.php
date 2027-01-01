@@ -70,6 +70,12 @@ if (! is_array($manifest) || ! isset($manifest['sha256']) || ! is_string($manife
     exit(1);
 }
 
+$manifestMaxDegree = $manifest['max_degree'] ?? null;
+if (! is_int($manifestMaxDegree)) {
+    fwrite(STDERR, "Malformed manifest: max_degree must be an integer in {$manifestPath}\n");
+    exit(1);
+}
+
 if (! is_file($sourcePath)) {
     fwrite(STDERR, "Coefficient source not found: {$sourcePath}\n");
     exit(2);
@@ -88,7 +94,7 @@ if ($contents === false) {
 }
 
 try {
-    $parsed = CofParser::parse($contents, 12);
+    $parsed = CofParser::parse($contents, $manifestMaxDegree);
 } catch (RuntimeException $exception) {
     fwrite(STDERR, $exception->getMessage() . "\n");
     exit(1);
@@ -138,10 +144,10 @@ final readonly class Coefficients
     public const DIGEST = '%s';
 
     /** Decimal-year epoch of the pinned main-field coefficients. */
-    public const EPOCH_DECIMAL_YEAR = 2025.0;
+    public const EPOCH_DECIMAL_YEAR = %s;
 
     /** Spherical-harmonic maximum degree of the pinned coefficient set. */
-    public const MAX_DEGREE = 12;
+    public const MAX_DEGREE = %d;
 
     /**
      * Main-field terms at the epoch: [degree, order, g nT, h nT].
@@ -164,6 +170,8 @@ final readonly class Coefficients
 PHP,
     $digest,
     $digest,
+    var_export($parsed['epoch'], true),
+    $manifestMaxDegree,
     renderRows($parsed['base']),
     renderRows($parsed['secularVariation']),
 );
