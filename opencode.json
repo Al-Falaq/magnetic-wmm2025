@@ -1,0 +1,60 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "references": {
+        "al-falaq": {
+            "repository": "Al-Falaq/al-falaq",
+            "branch": "main",
+            "description": "Core offline, zero-dependency PHP 8.2+ Islamic astronomy library: prayer times, Qibla, Sunnah markers, crescent visibility and Hijri conversion, plus P1.6 schemas and contracts. Use for calculation APIs, schemas and contracts."
+        },
+        "locale": {
+            "repository": "Al-Falaq/locale",
+            "branch": "main",
+            "description": "Optional al-falaq/locale package: FormatsLabels implementations, seed label packs, numbering systems, fallback policy and community-pack boundary. Use for localization, RTL, numeral or formatter work."
+        },
+        "hijri-data-saudi": {
+            "repository": "Al-Falaq/hijri-data-saudi",
+            "branch": "main",
+            "description": "Official KACST Umm al-Qura Hijri dataset (1446-1450 AH): month-start table, manifest, digest, regeneration command and CC BY 4.0 attribution. Use for Hijri authority/data-package work."
+        },
+        "laravel": {
+            "repository": "Al-Falaq/laravel",
+            "branch": "main",
+            "description": "Laravel wrapper/bridge for al-falaq core: service bindings, facades and helper classes for prayer times, Qibla, Sunnah markers, crescent visibility and Hijri dates. Configuration and clock wiring only; no framework types in core src. Use for Laravel integration and bridge-seam work."
+        },
+        "ics-export": {
+            "repository": "Al-Falaq/ics-export",
+            "branch": "main",
+            "description": "Release C PR 3 package: deterministic ICS prayer-event export for al-falaq timetables. Stable UIDs, caller-supplied VTIMEZONE, label formatter seam, no clock and no I/O. Use for calendar-file export work."
+        },
+        "timetable-export": {
+            "repository": "Al-Falaq/timetable-export",
+            "branch": "main",
+            "description": "Release C PR 4 package: deterministic CSV/JSON timetable export over al-falaq P1.6 schemas. Machine-neutral columns, core envelope verbatim, optional label summary. Use for tabular/data export work."
+        },
+        "cli": {
+            "repository": "Al-Falaq/cli",
+            "branch": "main",
+            "description": "Release C PR 5 package: deterministic al-falaq CLI with a reproducibility bundle. Explicit profile/dataset selection, documented exit codes, machine-readable errors first, no hidden defaults. Use for command-line and replay work."
+        },
+        "geomagnetic-kernel": {
+            "repository": "Al-Falaq/geomagnetic-kernel",
+            "branch": "main",
+            "description": "Pure-PHP WGS84 geodesy and Schmidt semi-normalized spherical-harmonic primitives shared below geomagnetic model packages, plus a development-only provider conformance suite. Owns no coefficients or model policy; PHP >=8.2, no runtime dependencies. Use for geodesic/harmonic math and provider conformance work."
+        },
+        "magnetic-declination": {
+            "repository": "Al-Falaq/magnetic-declination",
+            "branch": "main",
+            "description": "Optional caller-supplied magnetic-declination adapter for al-falaq Qibla compass headings (research preview v0.1.0): implements the core ProvidesMagneticDeclination port over inert data with a source manifest and SHA-256 digest, no built-in model, clock, file or network I/O. Use for declination-port and preview-retirement work."
+        },
+        "magnetic-igrf14": {
+            "repository": "Al-Falaq/magnetic-igrf14",
+            "branch": "main",
+            "description": "Reserved al-falaq geomagnetic model package for GFZ IGRF-14 per the magnetic-model-placement ADR v2: currently an empty placeholder with no admission record, coefficients or release. Use when working on IGRF-14 epoch selection/interpolation or admission evidence."
+        },
+        "magnetic-wmmhr2025": {
+            "repository": "Al-Falaq/magnetic-wmmhr2025",
+            "branch": "main",
+            "description": "Reserved al-falaq geomagnetic model package for NOAA NCEI WMMHR2025 high-resolution per the magnetic-model-placement ADR v2: currently an empty placeholder with no admission record, coefficients or release. Use when working on higher-degree coefficient support or WMMHR2025 admission."
+        }
+    }
+}
