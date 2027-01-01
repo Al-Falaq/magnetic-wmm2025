@@ -1,0 +1,1 @@
+configure the opencode config for this repo to make reference to all the siblings repo in al-falaq organization. You can see /home/leonidas/dev/al-falaq/al-falaq for reference
