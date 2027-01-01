@@ -1,0 +1,61 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MB9CY9JGDKYRG3FMEEFVHX4S",
+  "strategy": "manual-commit",
+  "branch": "impl/magnetism-pr4-wmm2025-provider",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/test.yml",
+    ".gitignore",
+    ".php-cs-fixer.php",
+    "DESIGN.md",
+    "README.md",
+    "composer.json",
+    "data/source-manifest.json",
+    "docs/governance/wmm2025-admission-record.md",
+    "phpstan.neon",
+    "phpunit.xml",
+    "src/Wmm2025/Wmm2025Model.php",
+    "tests/IndependentCrossCheckTest.php",
+    "tests/NoIoTest.php",
+    "tests/PackageTest.php",
+    "tests/SourceTest.php",
+    "tests/Vectors/README.md",
+    "tests/Wmm2025ModelTest.php",
+    "tests/bootstrap.php",
+    "tests/conformance_provider.php",
+    "tools/CofParser.php",
+    "tools/compile_coefficients.php",
+    "tools/verify_coefficients.php"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 209422,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6976492,
+    "output_tokens": 52690,
+    "api_call_count": 55
+  },
+  "redaction": {
+    "replacements": 52,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 52,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

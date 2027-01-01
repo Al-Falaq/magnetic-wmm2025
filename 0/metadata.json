@@ -1,0 +1,68 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MB9CY9JGDKYRG3FMEEFVHX4S",
+  "session_id": "ses_d2d35a7d9ffe67LxfE7x7VCyth",
+  "strategy": "manual-commit",
+  "created_at": "2027-01-01T19:52:08.058333653Z",
+  "branch": "impl/magnetism-pr4-wmm2025-provider",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/test.yml",
+    ".gitignore",
+    ".php-cs-fixer.php",
+    "DESIGN.md",
+    "README.md",
+    "composer.json",
+    "data/source-manifest.json",
+    "docs/governance/wmm2025-admission-record.md",
+    "phpstan.neon",
+    "phpunit.xml",
+    "src/Wmm2025/Wmm2025Model.php",
+    "tests/IndependentCrossCheckTest.php",
+    "tests/NoIoTest.php",
+    "tests/PackageTest.php",
+    "tests/SourceTest.php",
+    "tests/Vectors/README.md",
+    "tests/Wmm2025ModelTest.php",
+    "tests/bootstrap.php",
+    "tests/conformance_provider.php",
+    "tools/CofParser.php",
+    "tools/compile_coefficients.php",
+    "tools/verify_coefficients.php"
+  ],
+  "agent": "OpenCode",
+  "model": "hy4-flash-free",
+  "turn_id": "3d4006ecc506",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 209422,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6976492,
+    "output_tokens": 52690,
+    "api_call_count": 55
+  },
+  "session_token_usage": {
+    "input_tokens": 209422,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6976492,
+    "output_tokens": 52690,
+    "api_call_count": 55
+  },
+  "redaction": {
+    "replacements": 52,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 52,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
