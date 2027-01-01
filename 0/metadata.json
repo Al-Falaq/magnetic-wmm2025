@@ -1,0 +1,67 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MB9D7NKJXY5DRJ9AK57MK0ER",
+  "session_id": "ses_d2d35a7d9ffe67LxfE7x7VCyth",
+  "strategy": "manual-commit",
+  "created_at": "2027-01-01T19:57:16.348971323Z",
+  "branch": "impl/magnetism-pr4-wmm2025-provider",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "tests/NoIoTest.php",
+    "tests/SourceTest.php",
+    "tests/Wmm2025ModelTest.php",
+    "tools/compile_coefficients.php",
+    "tools/verify_coefficients.php"
+  ],
+  "agent": "OpenCode",
+  "model": "muse-ember-1.1-free",
+  "turn_id": "52fc6a9ba95f",
+  "checkpoint_transcript_start": 60,
+  "transcript_lines_at_start": 60,
+  "compact_transcript_start": 60,
+  "token_usage": {
+    "input_tokens": 174718,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1510804,
+    "output_tokens": 6027,
+    "api_call_count": 9,
+    "subagent_tokens": {
+      "input_tokens": 126438,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 2565120,
+      "output_tokens": 4603,
+      "api_call_count": 32
+    }
+  },
+  "session_token_usage": {
+    "input_tokens": 384140,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8487296,
+    "output_tokens": 58717,
+    "api_call_count": 64,
+    "subagent_tokens": {
+      "input_tokens": 126438,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 2565120,
+      "output_tokens": 4603,
+      "api_call_count": 32
+    }
+  },
+  "redaction": {
+    "replacements": 62,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 62,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}
