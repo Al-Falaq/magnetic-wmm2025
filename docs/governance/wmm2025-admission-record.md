@@ -88,8 +88,8 @@ expression.
   basis ratio in the kernel).
 - **Reference radius:** 6371.2 km, the spherical-harmonic reference radius
   of the published model software; validated empirically by the official
-  vectors in §6 (maximum component difference 0.04999 nT, inside the
-  published 0.1 nT rounding).
+  vectors in §6 (maximum NED component difference 0.04868 nT and maximum
+  derived H/F difference 0.04999 nT, inside the published 0.1 nT rounding).
 - **Declared coverage (provider-enforced, `ValidationException` outside):**
   - Epoch: `[2025.0, 2030.0]` decimal years inclusive.
   - HAE: `[-1.0, 850.0]` km inclusive — the WMM specification validity
