@@ -7,9 +7,9 @@ local geomagnetic field (north/east/down in nanoteslas) through the core
 shared [`al-falaq/geomagnetic-kernel`](https://github.com/Al-Falaq/geomagnetic-kernel)
 numerical primitives.
 
-Admission is **conditional**: this package is validated in CI against
-commit-pinned core/kernel checkouts, and publication waits for magnetism
-PR 5's compatibility matrix and the stable core/kernel `1.0.0` tags. See the
+Version `1.0.0` is published against the tagged core and kernel `1.0.0`
+releases (the compatibility matrix from magnetism PR 5 and both stable tags
+preceded it). See the
 [admission record](https://github.com/Al-Falaq/magnetic-wmm2025/blob/main/docs/governance/wmm2025-admission-record.md)
 for the frozen interpretation, coverage and provenance.
 
@@ -63,15 +63,16 @@ emitted.
 ## Development
 
 ```bash
-composer install   # after stable core/kernel 1.0.0 tags exist
+composer install
 vendor/bin/phpunit --no-coverage
 php tools/verify_coefficients.php --manifest data/source-manifest.json
 ```
 
-Until those tags exist, use the commit-pinned bootstrap documented in the
-CI workflow (`.github/workflows/test.yml`): a temporary
-`composer.local.json` with path repositories at the exact PR 2 / PR 3 merge
-commits. `tools/compile_coefficients.php` regenerates
+CI additionally checks out the tagged core/kernel `1.0.0` releases and wires
+them through CI-only path repositories (never committed) so the conformance
+suite runs against those exact tags; the committed `composer.json` declares
+the normal `^1.0.0` constraints with no repositories entry.
+`tools/compile_coefficients.php` regenerates
 `src/Wmm2025/Coefficients.php` from the pinned source; never edit the
 generated table by hand.
 

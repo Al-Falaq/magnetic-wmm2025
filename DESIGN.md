@@ -60,5 +60,5 @@ package mechanics, not additional policy.
   cross-check, exact identity, inclusive coverage boundaries and a
   no-I/O token scan over `src/`.
 - CI additionally runs the kernel conformance suite against this provider
-  (`tests/conformance_provider.php`) using commit-pinned core/kernel
-  checkouts until stable `1.0.0` tags exist.
+  (`tests/conformance_provider.php`) using the tagged core/kernel `1.0.0`
+  checkouts wired through CI-only path repositories.
