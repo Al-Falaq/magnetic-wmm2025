@@ -18,9 +18,9 @@ use SplFileInfo;
 final class NoIoTest extends TestCase
 {
     /**
-     * Path suffix of the one generated file allowed to hold a coefficient table.
+     * Repository-relative path of the one generated file allowed to hold a coefficient table.
      */
-    private const COMPILED_TABLE_SUFFIX = '/src/Wmm2025/Coefficients.php';
+    private const COMPILED_TABLE_RELATIVE_PATH = '/src/Wmm2025/Coefficients.php';
 
     /**
      * @var list<array{name: string, pattern: string}>
@@ -97,7 +97,7 @@ final class NoIoTest extends TestCase
     public function testRuntimeSourceContainsNoCoefficientFileAccess(): void
     {
         foreach ($this->sourceFiles() as $file) {
-            if ($this->isCompiledTable($file)) {
+            if ($this->isCompiledTable($file, dirname(__DIR__))) {
                 continue;
             }
             $contents = (string) file_get_contents($file);
@@ -122,49 +122,60 @@ final class NoIoTest extends TestCase
 
     public function testNoCoefficientArraysOutsideTheCompiledTable(): void
     {
-        self::assertSame([], $this->coefficientArrayOffenders(dirname(__DIR__) . '/src'));
+        self::assertSame([], $this->coefficientArrayOffenders(dirname(__DIR__)));
     }
 
     public function testOnlyTheGeneratedTablePathIsExemptFromTheCoefficientArrayScan(): void
     {
-        // Paired case: a table at the generated path is exempt, while the
-        // same basename anywhere else under src/ is still rejected.
+        // Paired cases: a table at the exact generated path is exempt, while
+        // the same basename anywhere else under src/ — including a nested
+        // path that merely ends with the generated suffix — is rejected.
         $directory = dirname(__DIR__) . '/.phpunit.cache/noio_paired_' . bin2hex(random_bytes(4));
         self::assertTrue(mkdir($directory . '/src/Wmm2025', 0777, true));
-        self::assertTrue(mkdir($directory . '/src/Extra', 0777, true));
+        self::assertTrue(mkdir($directory . '/src/Extra/src/Wmm2025', 0777, true));
 
         $table = "<?php\n\n\$terms = [\n    [1, 0, -29351.8, 0.0],\n];\n";
         file_put_contents($directory . '/src/Wmm2025/Coefficients.php', $table);
         file_put_contents($directory . '/src/Extra/Coefficients.php', $table);
+        file_put_contents($directory . '/src/Extra/src/Wmm2025/Coefficients.php', $table);
 
         try {
-            $offenders = $this->coefficientArrayOffenders($directory . '/src');
+            $offenders = $this->coefficientArrayOffenders($directory);
+            $joined = implode("\n", $offenders);
 
-            self::assertCount(1, $offenders);
-            self::assertStringContainsString('/src/Extra/Coefficients.php', $offenders[0]);
+            self::assertCount(2, $offenders);
+            self::assertStringContainsString('/src/Extra/Coefficients.php', $joined);
+            self::assertStringContainsString('/src/Extra/src/Wmm2025/Coefficients.php', $joined);
+            self::assertNotContains($directory . '/src/Wmm2025/Coefficients.php', $offenders, 'generated path must stay exempt');
         } finally {
             unlink($directory . '/src/Wmm2025/Coefficients.php');
             unlink($directory . '/src/Extra/Coefficients.php');
+            unlink($directory . '/src/Extra/src/Wmm2025/Coefficients.php');
             rmdir($directory . '/src/Wmm2025');
+            rmdir($directory . '/src/Extra/src/Wmm2025');
+            rmdir($directory . '/src/Extra/src');
             rmdir($directory . '/src/Extra');
             rmdir($directory . '/src');
             rmdir($directory);
         }
     }
 
-    private function isCompiledTable(string $file): bool
+    private function isCompiledTable(string $file, string $repoRoot): bool
     {
-        return str_ends_with(str_replace('\\', '/', $file), self::COMPILED_TABLE_SUFFIX);
+        $normalizedFile = str_replace('\\', '/', $file);
+        $normalizedRoot = rtrim(str_replace('\\', '/', $repoRoot), '/');
+
+        return $normalizedFile === $normalizedRoot . self::COMPILED_TABLE_RELATIVE_PATH;
     }
 
     /**
-     * @return list<string> Files (relative to $root's parent) holding a numeric coefficient array.
+     * @return list<string> Files under $repoRoot/src holding a numeric coefficient array.
      */
-    private function coefficientArrayOffenders(string $root): array
+    private function coefficientArrayOffenders(string $repoRoot): array
     {
         $offenders = [];
-        foreach ($this->sourceFiles($root) as $file) {
-            if ($this->isCompiledTable($file)) {
+        foreach ($this->sourceFiles($repoRoot . '/src') as $file) {
+            if ($this->isCompiledTable($file, $repoRoot)) {
                 continue;
             }
             $contents = (string) file_get_contents($file);
