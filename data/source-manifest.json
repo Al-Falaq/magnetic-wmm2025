@@ -1,0 +1,21 @@
+{
+    "file": "data/WMM.COF",
+    "sha256": "dfa8597825af4e0b87ff4198a5b4fb661b3c49f4cd090cd0164e0259b075582f",
+    "source_url": "https://www.ncei.noaa.gov/products/world-magnetic-model",
+    "coefficient_file_url": "https://www.ncei.noaa.gov/sites/default/files/2025-02/WMM2025.COF",
+    "mirror_urls": [
+        "https://raw.githubusercontent.com/AVSLab/basilisk/2b1127967e72c1126b6d7d1bb0324e077f65b25e/supportData/MagneticField/WMM2025.COF",
+        "https://raw.githubusercontent.com/Tronald/CoordinateSharp/38a5a2d00e219ae0abbc015763000816fbd0fe8b/CoordinateSharp.Magnetic/Documents/2025/WMM2025.COF"
+    ],
+    "access_date": "2026-12-31",
+    "verified_date": "2027-01-02",
+    "epoch_decimal_year": 2025.0,
+    "header": "2025.0            WMM-2025     11/13/2024",
+    "model": "WMM-2025",
+    "max_degree": 12,
+    "coefficient_rows": 90,
+    "licence": "Public domain U.S. Government material (see required_notice).",
+    "required_notice": "The WMM source code is in the public domain and not licensed or under copyright. The information and software may be used freely by the public. As required by 17 U.S.C. 403, third parties producing copyrighted works consisting predominantly of the material produced by U.S. government agencies must provide notice with such work(s) identifying the U.S. Government material incorporated and stating that such material is not subject to copyright protection.",
+    "dataset_doi": "https://doi.org/10.25921/aqfd-sd83",
+    "technical_report_doi": "https://doi.org/10.25923/prbc-s316"
+}
