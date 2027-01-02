@@ -68,19 +68,6 @@ vendor/bin/phpunit --no-coverage
 php tools/verify_coefficients.php --manifest data/source-manifest.json
 ```
 
-Until `al-falaq/geomagnetic-kernel` is listed on Packagist, a plain
-`composer install` cannot resolve it; use this temporary VCS bootstrap
-instead (never commit the local manifest or its lock):
-
-```bash
-cp composer.json composer.local.json
-COMPOSER=composer.local.json composer config --json repositories.kernel \
-  '{"type":"vcs","url":"https://github.com/Al-Falaq/geomagnetic-kernel"}'
-COMPOSER=composer.local.json composer install --no-interaction --no-progress
-```
-
-Delete the local override once the kernel is on Packagist.
-
 CI additionally checks out the tagged core/kernel `1.0.0` releases and wires
 them through CI-only path repositories (never committed) so the conformance
 suite runs against those exact tags; the committed `composer.json` declares
