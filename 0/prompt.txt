@@ -1,0 +1,1 @@
+Check on the PR for any review comments on both github and Entire. Then address them acordingly, fixing only valid comments. Then commit your changes and push back to remote.
