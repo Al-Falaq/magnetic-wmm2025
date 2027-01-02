@@ -25,20 +25,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Core and kernel are pinned to their PR 2 / PR 3 merge commits until
-      # both v1.0.0 tags exist. actions/checkout requires paths inside
-      # $GITHUB_WORKSPACE, so the bootstrap step exposes them as ../al-falaq
-      # and ../geomagnetic-kernel.
+      # Core and kernel checkouts are pinned to their tagged v1.0.0 releases
+      # and wired through CI-only path repositories (never committed), so CI
+      # and the conformance step run against those exact tags.
+      # actions/checkout requires paths inside $GITHUB_WORKSPACE, so the
+      # bootstrap step exposes them as ../al-falaq and ../geomagnetic-kernel.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Al-Falaq/al-falaq
-          ref: 979c4b24b78bbda9bbd7c8265ceae01dd5386fdb
+          ref: v1.0.0
           path: .core/al-falaq
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Al-Falaq/geomagnetic-kernel
-          ref: faf469682c4fbbbfde43e2eed586589ab250d0ef
+          ref: v1.0.0
           path: .kernel/geomagnetic-kernel
           persist-credentials: false
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
@@ -48,7 +49,7 @@ jobs:
           coverage: none
       - name: Validate package manifest
         run: composer validate --strict
-      - name: Bootstrap commit-pinned core and kernel dependencies
+      - name: Bootstrap tagged core and kernel dependencies
         run: |
           ln -s "$GITHUB_WORKSPACE/.core/al-falaq" ../al-falaq
           ln -s "$GITHUB_WORKSPACE/.kernel/geomagnetic-kernel" ../geomagnetic-kernel
